@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farsi Vocabulary Challenge - Chapter 26_Lesson 1</title>
+<style>
+  body {
+    font-family: "Times New Roman", serif;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 10px;
+  }
+  h1, h2, #vocab-word, #context-section {
+    text-align: center;
+  }
+  h1 {
+    font-weight: bold;
+    font-size: 1.9rem;
+    margin-bottom: 0;
+  }
+  h2 {
+    font-weight: normal;
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+  #vocab-word {
+    font-size: 1.65rem; /* slightly smaller than before but larger than before-reduced */
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  #answers {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  .answer-box {
+    color: white;
+    font-family: "Times New Roman", serif;
+    font-size: 1.4rem;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .answer-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 12px rgba(0,0,0,0.35);
+  }
+  .answer-box:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 5px rgba(0,0,0,0.25) inset;
+  }
+  .color-blue { background-color: #2196f3; }
+  .color-orange { background-color: #ff9800; }
+  .color-purple { background-color: #9c27b0; }
+  .answer-box .feedback { margin-left: 15px; font-size: 1.5rem; }
+  #context-section {
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+  #reveal-btn {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 7px 15px;
+    font-size: 1rem;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  #reveal-btn.active {
+    background-color: #4caf50;
+    box-shadow: 0 0 15px #4caf50;
+  }
+  #reveal-indicator {
+    display: none;
+    text-align: center; /* center both arrow and text */
+    animation: bounce 1s infinite;
+    margin-top: 5px;
+  }
+  #reveal-arrow {
+    display: block;
+    font-size: 1.5rem;  /* bigger arrow */
+    margin-bottom: 2px;
+  }
+  #reveal-text {
+    display: block;
+    font-size: 1.2rem;
+    color: brown;       /* font color brown */
+    font-weight: bold;  /* bold text */
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  #farsi-context {
+    filter: blur(6px);
+    font-size: 1.4rem;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    user-select: none;
+    min-height: 55px;
+    margin: 0 auto;
+    max-width: 600px;
+  }
+  #farsi-context.context-clear { filter: none; user-select: text; }
+  #english-context {
+    margin-top: 10px;
+    font-style: italic;
+    color: #555;
+    min-height: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.1rem;
+  }
+  audio { width: 100%; margin-top: 10px; outline: none; }
+  #navigation { display: flex; justify-content: space-between; align-items: center; }
+  button {
+    font-family: "Times New Roman", serif;
+    font-size: 1rem;
+    padding: 10px 18px;
+    cursor: pointer;
+    background-color: #2196f3;
+    border: none;
+    border-radius: 6px;
+    color: white;
+  }
+  button:disabled { background-color: #90caf9; cursor: not-allowed; }
+  #progress-text { font-size: 1rem; }
+  @media (max-width: 480px) {
+    body { margin: 10px; }
+    .answer-box { font-size: 1rem; padding: 8px 15px; }
+  }
+  #audio-mc-section {
+    display: none;
+    text-align: center;
+    margin-top: 25px;
+  }
+  #audio-mc-section p {
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  #audio-mc-section .answer-box {
+    font-size: 1.3rem;
+    margin: 12px auto;
+    max-width: 650px;
+    padding: 10px 20px;
+    border: none;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+  }
+  #audio-mc-section .answer-box .feedback {
+    font-size: 1.6rem;
+    margin-left: 15px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Farsi Vocabulary Challenge</h1>
+<h2>Chapter 26_Lesson 1</h2>
+
+<div id="vocab-word">Loading...</div>
+<div id="answers"></div>
+
+<div id="context-section">
+  <button id="reveal-btn">Reveal Context</button>
+  <div id="reveal-indicator">
+    <span id="reveal-arrow">⬆️</span>
+    <span id="reveal-text">Now you can click Reveal Context! 🎉</span>
+  </div>
+  <div id="farsi-context">...</div>
+  <div id="english-context"></div>
+  <audio id="audio-player" controls preload="none">
+    <source src="" type="audio/wav" />
+    Your browser does not support the audio element.
+  </audio>
+</div>
+
+<div id="audio-mc-section"></div>
+
+<div id="navigation">
+  <button id="back-btn">Back</button>
+  <div id="progress-text"></div>
+  <button id="next-btn">Next</button>
+</div>
+
+<script>
+const vocabData = [
+  {
+    word: "حَیات",
+    correct: "life",
+    distractors: ["backyard", "frontyard"],
+    farsiContext: "فعالان حقوق حیوانات معتقدند که حفاظت از حیات حیوانات به اندازه‌ی حقوق بشر مهم است، چرا که بدون توجه به آنها تعادل طبیعت از بین می‌رود",
+    englishContext: "Animal rights activists believe that protecting animal life is as important as human rights because without attention to them, the balance of nature is disrupted",
+    audio: "01.wav",
+    multipleChoice: [
+      {
+        question: "Why do animal rights activists equate animal protection with human rights?",
+        options: [
+          { answer: "Because humans and animals share similar habitats", correct: false },
+          { answer: "Because neglecting animals disrupts the balance of nature", correct: true },
+          { answer: "Because animals are legally considered human property", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "حَیاتِ وَحش",
+    correct: "wildlife",
+    distractors: ["zoo", "livelihood"],
+    farsiContext: "حیات وحش نیازمند قوانین حمایتی محکم است، چرا که شکار بی‌رویه و تخریب زیستگاه‌ها می تواند باعث منقرض شدن گونه های نادر حیوانی و جانوری شود",
+    englishContext: "Wildlife needs strong protective laws, as unregulated hunting and habitat destruction can lead to the extinction of rare animal species",
+    audio: "02.wav",
+    multipleChoice: [
+      {
+        question: "What is the main reason for enacting strong wildlife laws?",
+        options: [
+          { answer: "Because habitat destruction threatens wildlife survival", correct: false },
+          { answer: "Because unregulated hunting can destroy animal populations", correct: false },
+          { answer: "To prevent rare species from becoming extinct", correct: true }
+        ]
+      }
+    ]
+  },
+  {
+    word: "حِیوان‌آزاری",
+    correct: "animal abuse",
+    distractors: ["animal care", "animal training"],
+    farsiContext: "حیوان‌آزاری چه در شهر و چه در روستا رخ دهد، یک مشکل جدی اجتماعی است که فعالان بسیاری در ایران علیه آن مبارزه می‌کنند",
+    englishContext: "Animal abuse, whether in cities or villages, is a serious social problem that many activists in Iran fight against",
+    audio: "03.wav",
+    multipleChoice: [
+      {
+        question: "What issue do activists in Iran actively work to address?",
+        options: [
+          { answer: "Animal abuse in both urban and rural areas", correct: true },
+          { answer: "Overpopulation of domestic and wild animals", correct: false },
+          { answer: "Expansion of urban areas into wildlife habitats", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "رَفتار کردن",
+    correct: "to treat",
+    distractors: ["to trap", "to respect"],
+    farsiContext: "نحوه‌ی رفتار انسان‌ها با حیوانات نشان‌دهنده‌ی ارزش‌های جامعه است و جوامعی که با آنها درست رفتار می‌کنند معمولاً بیشتر به محیط زیست احترام می گذارند",
+    englishContext: "The way humans treat animals reflects a society’s values, and societies that treat animals properly generally show more respect for the environment",
+    audio: "04.wav",
+    multipleChoice: [
+      {
+        question: "What does human treatment of animals indicate?",
+        options: [
+          { answer: "Economic status", correct: false },
+          { answer: "Cultural and societal values", correct: true },
+          { answer: "Legal knowledge", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "رَها کردن",
+    correct: "to abandon",
+    distractors: ["to protect", "to adopt"],
+    farsiContext: "وقتی صاحبان حیوانات آنها را در خیابان‌ها رها می‌کنند، نه‌تنها حیوانات آسیب می‌بینند بلکه باعث آسیب به محیط زیست و مردم می شود",
+    englishContext: "When pet owners abandon their animals on the streets, not only are the animals harmed, but the environment and people are also affected",
+    audio: "05.wav",
+    multipleChoice: [
+      {
+        question: "Which consequence is NOT mentioned?",
+        options: [
+          { answer: "Increased animal adoption rates", correct: true },
+          { answer: "Environmental impact", correct: false },
+          { answer: "Social and human impact", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "زِراعی",
+    correct: "agricultural",
+    distractors: ["industrial", "domestic"],
+    farsiContext: "فعالان محیط زیست هشدار می‌دهند که شیوه‌های زراعی صنعتی باید تغییر کنند، زیرا استفاده از محصولات شیمیایی و آفت کشها در مزارع زراعی  به محیط زیست آسیب می‌زند",
+    englishContext: "Environmental activists warn that industrial farming methods need to change, because the use of chemical products and pesticides in farms damages the environment",
+    audio: "06.wav",
+    multipleChoice: [
+      {
+        question: "Why do environmental activists warn about industrial farming?",
+        options: [
+          { answer: "Because it increases crop yields without any drawbacks", correct: false },
+          { answer: "Because chemicals and pesticides in farms damage the environment", correct: true },
+          { answer: "Because traditional farming is always more profitable", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "زَنبور",
+    correct: "bee",
+    distractors: ["locust", "insect"],
+    farsiContext: "زنبورها در گرده‌افشانی نقش اساسی دارند و فعالان محیط زیست یادآور می‌شوند که بدون حفاظت از زنبورها امنیت غذایی انسان‌ها به خطر می‌افتد",
+    englishContext: "Bees play a crucial role in pollination, and environmental activists remind us that without protecting bees, human food security is at risk",
+    audio: "07.wav",
+    multipleChoice: [
+      {
+        question: "What role do bees play according to environmental activists?",
+        options: [
+          { answer: "They are only important for honey production", correct: false },
+          { answer: "They have no significant ecological role", correct: false },
+          { answer: "They are crucial for pollination and human food security", correct: true }
+        ]
+      }
+    ]
+  },
+  {
+    word: "زیان",
+    correct: "harm",
+    distractors: ["benefit", "gain"],
+    farsiContext: "زیان ناشی از شکار غیرقانونی تنها مالی نیست، بلکه باعث نابودی گونه‌های جانوری و برهم خوردن چرخه‌ی طبیعت نیز می‌شود",
+    englishContext: "The losses from illegal hunting are not only financial but also lead to the destruction of animal species and the disruption of nature’s cycle",
+    audio: "08.wav",
+    multipleChoice: [
+      {
+        question: "What are the consequences of illegal hunting?",
+        options: [
+          { answer: "It leads to destruction of species and disruption of nature’s cycle", correct: true },
+          { answer: "It only affects human financial interests", correct: false },
+          { answer: "It improves ecosystem balance", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "سَمپاشی",
+    correct: "spraying pesticide",
+    distractors: ["fertilizing", "watering"],
+    farsiContext: "سمپاشی بیش‌ازحد مزارع حیات وحش را مسموم می‌کند و به همین دلیل فعالان محیط زیست خواستار محدودیت‌های جدی در استفاده از آن هستند",
+    englishContext: "Excessive spraying of farms poisons wildlife, which is why environmental activists demand strict limits on its use",
+    audio: "09.wav",
+    multipleChoice: [
+      {
+        question: "Why do environmental activists call for limits on pesticide spraying?",
+        options: [
+          { answer: "It enhances crop growth without ecological risks", correct: false },
+          { answer: "It poisons wildlife when used excessively", correct: true },
+          { answer: "It has no effect on the environment", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "سوءِتَغذیه",
+    correct: "malnutrition",
+    distractors: ["overeating", "nutritionist"],
+    farsiContext: "بسیاری از حیوانات در شرایط نامناسب دچار سوءتغذیه می‌شوند و فعالان حقوق حیوانات این وضعیت را نوعی آزار پنهان می‌دانند",
+    englishContext: "Many animals suffer from malnutrition in poor conditions, and animal rights activists consider this a form of hidden abuse",
+    audio: "10.wav",
+    multipleChoice: [
+      {
+        question: "What is malnutrition in animals considered by activists?",
+        options: [
+          { answer: "It is a form of hidden abuse", correct: true },
+          { answer: "It only affects growth rate without ethical concerns", correct: false },
+          { answer: "It is beneficial for controlling populations", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "سوسک",
+  correct: "cockroach, beetle",
+  distractors: ["locus", "frog"],
+  farsiContext: "گرچه به نظر بسیاری از مردم سوسک  موجودی ناخوشایند محسوب می شود، اما فعالان محیط زیست معتقدنت که هر موجودی در طبیعت نقشی در حفظ تعادل طبیعت دارد",
+  englishContext: "Although many people consider cockroaches unpleasant, environmental activists believe that every creature in nature has a role in maintaining the balance of nature",
+  audio: "11.wav",
+  multipleChoice: [
+    {
+      question: "Why do activists value even cockroaches?",
+      options: [
+        { answer: "They are a food source for humans", correct: false },
+        { answer: "Every creature contributes to ecological balance", correct: true },
+        { answer: "They are endangered species", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "شِکَنجِه کردن",
+  correct: "to torture",
+  distractors: ["to heal", "to punish"],
+  farsiContext: "انجام برخی از اقدامات آرایشی بر روی حیوانات گاهی ناخواسته باعث شکنجه کردن آنها می‌شود، و از سوی فعالان حقوق حیوانات در سراسر جهان محکوم شده است",
+  englishContext: "Performing certain cosmetic procedures on animals can sometimes unintentionally torture them and is condemned by animal rights activists worldwide",
+  audio: "12.wav",
+  multipleChoice: [
+    {
+      question: "What is the activists’ view on cosmetic procedures for animals?",
+      options: [
+      
+        { answer: "Potentially cruel and condemned", correct: true },
+        { answer: "Beneficial for animal health", correct: false },
+        { answer: "Acceptable if supervised", correct: false }
+
+      ]
+    }
+  ]
+},
+{
+  word: "صَحرا",
+  correct: "wilderness",
+  distractors: ["forest", "garden"],
+  farsiContext: "آسمان پرستاره صحرا در شب، مکان شگفت انگیزی  برای علاقمندان به رصد ستارگان و ستاره شناسی است",
+  englishContext: "The starry desert sky at night is an amazing place for astronomy enthusiasts and stargazing",
+  audio: "13.wav",
+  multipleChoice: [
+    {
+      question: "What is the main point of the audio?",
+      options: [
+        { answer: "Stargazing is enhanced by desert conditions", correct: true },
+        { answer: "Deserts are good for night camping", correct: false },
+        { answer: "Deserts are polluted at night", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "عَسَل",
+  correct: "honey",
+  distractors: ["sugar", "wax"],
+  farsiContext: "استفاده از سموم و داروها برای افزایش تولید عسل ممکن است سلامت زنبورها را تهدید کند",
+  englishContext: "The use of chemicals and drugs to increase honey production can threaten the health of bees",
+  audio: "14.wav",
+  multipleChoice: [
+    {
+      question: "Why activists are likely concerned?",
+      options: [
+        { answer: "It can threaten the health of bees", correct: true },
+        { answer: "It may reduce the quality of honey", correct: false },
+        { answer: "It could harm the flowers that bees pollinate", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "قاطِع",
+  correct: "decisive",
+  distractors: ["resolution", "hesitant"],
+  farsiContext: "قانون‌گذاران باید در برابر حیوان‌آزاری در ایران تصمیمی قاطع بگیرند، زیرا تنها با اراده‌ی محکم می‌توان این مشکل را حل کرد",
+  englishContext: "Lawmakers must take decisive action against animal abuse in Iran, because only with strong will can this problem be solved",
+  audio: "15.wav",
+  multipleChoice: [
+    {
+      question: "What does the audio imply?",
+      options: [
+        { answer: "Firm government determination", correct: true },
+        { answer: "Community awareness only", correct: false },
+        { answer: "Relocation of animals", correct: false }
+      ]
+    }
+  ]
+},
+{
+    word: "کِرم",
+  correct: "worm",
+  distractors: ["ointment", "caterpillar"],
+  farsiContext: "حتی کرم‌های کوچک نیز خاک را زنده و حاصلخیز نگه می‌دارند و این نشان می‌دهد که حقوق حیوانات تنها مربوط به پستانداران بزرگ نیست",
+  englishContext: "Even small worms keep the soil alive and fertile, showing that animal rights are not only about large mammals",
+  audio: "16.wav",
+  multipleChoice: [
+    {
+      question: "What is the main argument?",
+      options: [
+        { answer: "Soil fertility depends on chemical fertilizers", correct: false },
+        { answer: "Small worms play an important role in maintaining soil fertility", correct: true },
+        { answer: "Only Large mammals are considered in animal rights discussion", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "لایحه / لوایح",
+  correct: "bill(s)",
+  distractors: ["constitution", "petition"],
+  farsiContext: "لایحه‌ی جدید حمایت از حیوانات به مجلس ارائه شده است و فعالان امیدوارند این قانون بتواند از آزار حیوانات جلوگیری کند",
+  englishContext: "A new animal protection bill has been submitted to the parliament, and activists hope this law can prevent animal abuse",
+  audio: "17.wav",
+  multipleChoice: [
+    {
+      question: "What is the purpose of the bill?",
+      options: [
+        { answer: "To regulate hunting seasons", correct: false },
+        { answer: "To prevent animal abuse", correct: true },
+        { answer: "To encourage wildlife tourism", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "مَحبوبیَّت",
+  correct: "popularity",
+  distractors: ["deprivation", "restriction"],
+  farsiContext: "محبوبیت کمپین‌های حمایت از حیوانات در سال‌های اخیر افزایش یافته است، زیرا شبکه‌های اجتماعی موارد زیادی از حیوان‌آزاری را در شبکه های اجتماعی منتشر می کنند",
+  englishContext: "The popularity of animal protection campaigns has increased in recent years because social media shares many cases of animal abuse",
+  audio: "18.wav",
+  multipleChoice: [
+    {
+      question: "What is the implied effect of social media?",
+      options: [
+        { answer: "It distracts activists", correct: false },
+        { answer: "It raises awareness and support", correct: true },
+        { answer: "It reduces government involvement", correct: false }
+      ]
+    }
+  ]
+},
+{
+    word: "مَدَنی",
+  correct: "civil",
+  distractors: ["mineral", "minery"],
+  farsiContext: "نهادهای مدنی و گروه‌های محیط زیستی معمولاً با هم همکاری می‌کنند تا برای مقابله با حیوان‌آزاری قوانین محکمی وضع شود",
+  englishContext: "Civil organizations and environmental groups usually cooperate to establish strong laws against animal abuse",
+  audio: "19.wav",
+  multipleChoice: [
+    {
+      question: "Who collaborates to fight animal abuse?",
+      options: [
+        { answer: "Civil and environmental groups", correct: true },
+        { answer: "Pet owners and farmers", correct: false },
+        { answer: "Lawmakers only", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "مَلَخ",
+  correct: "locust",
+  distractors: ["beetle", "wasp"],
+  farsiContext: "گرچه ملخ‌ها می‌توانند به مزارع آسیب بزنند، اما فعالان محیط زیست تأکید می‌کنند که حتی این حشرات هم نباید با روش‌های ظالمانه نابود شوند",
+  englishContext: "Although locusts can damage crops, environmental activists emphasize that even these insects should not be destroyed cruelly",
+  audio: "20.wav",
+  multipleChoice: [
+    {
+      question: "How should locusts be treated according to activists?",
+      options: [
+        { answer: "Eliminated completely", correct: false },
+        { answer: "Managed without cruelty", correct: true },
+        { answer: "Ignored", correct: false }
+      ]
+    }
+  ]
+},
+{
+    word: "مورچه / مورچگان",
+  correct: "ant(s)",
+  distractors: ["hornet", "locust"],
+  farsiContext: "مورچه‌ها زندگی اجتماعی بسیار سازمان‌یافته‌ای دارند و فعالان محیط زیست بر این باورند که مطالعه‌ی آنها می‌تواند الهام‌بخش احترام بیشتر به طبیعت باشد",
+  englishContext: "Ants have a highly organized social life, and environmental activists believe studying them can inspire greater respect for nature",
+  audio: "21.wav",
+  multipleChoice: [
+    {
+      question: "What does the audio imply about observing ants?",
+      options: [
+        { answer: "Is only scientifically interesting", correct: false },
+        { answer: "Can foster environmental ethics", correct: true },
+        { answer: "Has no practical value", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "نادِر",
+  correct: "rare",
+  distractors: ["common", "capable"],
+  farsiContext: "بسیاری از گونه‌های نادر حیوانی در خطر انقراض هستند و فعالان حقوق حیوانات از دولت‌ها می‌خواهند که برای حفاظت از آنها اقدامات فوری انجام دهند",
+  englishContext: "Many rare animal species are endangered, and animal rights activists urge governments to take immediate action to protect them",
+  audio: "22.wav",
+  multipleChoice: [
+    {
+      question: "Why is immediate action necessary?",
+      options: [
+        { answer: "To prevent species extinction", correct: true },
+        { answer: "To create more zoos", correct: false },
+        { answer: "To improve urban wildlife parks", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "ناهَنجار",
+  correct: "abnormal",
+  distractors: ["normal", "uneven"],
+  farsiContext: "رفتار ناهنجار انسان‌ها نسبت به حیوانات، مانند آزار و شکنجه، نشان‌دهنده‌ی ضعف فرهنگی است که باید اصلاح شود",
+  englishContext: "Abnormal human behavior toward animals, such as abuse and torture, reflects cultural weakness that must be corrected",
+  audio: "23.wav",
+  multipleChoice: [
+    {
+      question: "What does animal abuse indicate according to the sentence?",
+      options: [
+        { answer: "Strong cultural values", correct: false },
+        { answer: "Cultural weakness", correct: true },
+        { answer: "Legal gaps only", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "وَحشی",
+  correct: "wild",
+  distractors: ["domestic", "tame"],
+  farsiContext: "شکار حیوانات وحشی در جنگل‌ها همواره توسط فعالان محیط زیست به‌عنوان رفتاری غیرانسانی و مخرب محکوم می‌شود",
+  englishContext: "Brutal hunting of animals in forests is always condemned by environmental activists as inhumane and destructive behavior",
+  audio: "24.wav",
+  multipleChoice: [
+    {
+      question: "How do activists view brutal hunting?",
+      options: [
+        { answer: "As an acceptable tradition", correct: false },
+        { answer: "As necessary for population control", correct: false },
+        { answer: "As inhumane and destructive", correct: true }
+      ]
+    }
+  ]
+},
+{
+  word: "وَضع کردن",
+  correct: "to make law",
+  distractors: ["to weigh", "to measure"],
+  farsiContext: "دولت‌ها باید برای حمایت از حقوق حیوانات قانون وضع کنند، زیرا بدون قوانین مشخص، حیوان‌آزاری همچنان ادامه خواهد یافت",
+  englishContext: "Governments must enact laws to protect animal rights, because without clear regulations, animal abuse will continue",
+  audio: "25.wav",
+  multipleChoice: [
+    {
+      question: "Why are laws necessary?",
+      options: [
+        { answer: "To organize wildlife tourism", correct: false },
+        { answer: "To prevent continued animal abuse", correct: true },
+        { answer: "To continue supporting animal rights", correct: false }
+      ]
+    }
+  ]
+}
+];
+
+
+let currentIndex = 0;
+let currentChances = 0;
+let answeredCorrectly = false;
+
+const vocabWordElem = document.getElementById("vocab-word");
+const answersElem = document.getElementById("answers");
+const farsiContextElem = document.getElementById("farsi-context");
+const englishContextElem = document.getElementById("english-context");
+const audioPlayer = document.getElementById("audio-player");
+const backBtn = document.getElementById("back-btn");
+const nextBtn = document.getElementById("next-btn");
+const progressText = document.getElementById("progress-text");
+const revealBtn = document.getElementById("reveal-btn");
+const revealIndicator = document.getElementById("reveal-indicator");
+const audioMCSection = document.getElementById("audio-mc-section");
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function loadWord(index) {
+  const vocab = vocabData[index];
+  currentChances = 0;
+  answeredCorrectly = false;
+
+  vocabWordElem.textContent = vocab.word;
+
+  let options = [
+    { text: vocab.correct, isCorrect: true },
+    { text: vocab.distractors[0], isCorrect: false },
+    { text: vocab.distractors[1], isCorrect: false },
+  ];
+  options = shuffleArray(options);
+
+  answersElem.innerHTML = "";
+  const colors = ["color-blue", "color-orange", "color-purple"];
+  options.forEach((option, idx) => {
+    const div = document.createElement("div");
+    div.className = `answer-box ${colors[idx]}`;
+    div.textContent = option.text;
+    div.dataset.isCorrect = option.isCorrect;
+
+    const feedbackSpan = document.createElement("span");
+    feedbackSpan.className = "feedback";
+    div.appendChild(feedbackSpan);
+
+    div.addEventListener("click", () => {
+      if (answeredCorrectly) return;
+      if (div.classList.contains("disabled")) return;
+
+      currentChances++;
+
+      if (option.isCorrect) {
+        feedbackSpan.textContent = "✅";
+        answeredCorrectly = true;
+        disableAllExcept(div);
+        if (vocab.multipleChoice) showAudioMC(vocab.multipleChoice[0]);
+      } else {
+        feedbackSpan.textContent = "❌";
+        if (currentChances >= 2) {
+          showCorrectAnswer();
+          disableAllExcept(null);
+          if (vocab.multipleChoice) showAudioMC(vocab.multipleChoice[0]);
+        } else {
+          div.classList.add("disabled");
+        }
+      }
+    });
+
+    answersElem.appendChild(div);
+  });
+
+  farsiContextElem.textContent = vocab.farsiContext;
+  farsiContextElem.classList.remove("context-clear");
+  englishContextElem.textContent = "";
+  revealBtn.disabled = true;
+  revealBtn.classList.remove("active");
+  revealIndicator.style.display = "none";
+
+  audioPlayer.src = vocab.audio;
+  audioPlayer.load();
+
+  progressText.textContent = `Vocabulary ${index + 1} of ${vocabData.length}`;
+  backBtn.disabled = index === 0;
+  nextBtn.disabled = index === vocabData.length - 1;
+
+  audioMCSection.style.display = "none";
+}
+
+function disableAllExcept(exceptDiv) {
+  const answerBoxes = answersElem.querySelectorAll(".answer-box");
+  answerBoxes.forEach(box => { if (box !== exceptDiv) box.classList.add("disabled"); });
+}
+
+function showCorrectAnswer() {
+  const answerBoxes = answersElem.querySelectorAll(".answer-box");
+  answerBoxes.forEach(box => { if (box.dataset.isCorrect === "true") box.querySelector(".feedback").textContent = "✅"; });
+}
+
+function showAudioMC(mcData) {
+  if (!mcData) return;
+  audioMCSection.style.display = "block";
+  audioMCSection.innerHTML = "";
+
+  const questionElem = document.createElement("p");
+  questionElem.textContent = mcData.question;
+  audioMCSection.appendChild(questionElem);
+
+  mcData.options.forEach((opt, idx) => {
+    const div = document.createElement("div");
+    const colors = ["color-blue", "color-orange", "color-purple"];
+    div.className = `answer-box ${colors[idx]}`;
+    div.dataset.correct = opt.correct;
+    div.textContent = opt.answer;
+
+    const feedbackSpan = document.createElement("span");
+    feedbackSpan.className = "feedback";
+    div.appendChild(feedbackSpan);
+
+    div.addEventListener("click", () => {
+      if (div.classList.contains("disabled")) return;
+
+      if (opt.correct) {
+        feedbackSpan.textContent = "✅";
+        revealBtn.disabled = false;
+        revealBtn.classList.add("active");
+        revealIndicator.style.display = "block";
+        disableAllAudioExcept(div);
+      } else {
+        feedbackSpan.textContent = "❌";
+        div.classList.add("disabled");
+        const remaining = audioMCSection.querySelectorAll(".answer-box:not(.disabled)");
+        if (remaining.length === 1) {
+          remaining[0].querySelector(".feedback").textContent = "✅";
+          revealBtn.disabled = false;
+          revealBtn.classList.add("active");
+          revealIndicator.style.display = "block";
+          disableAllAudioExcept(remaining[0]);
+        }
+      }
+    });
+
+    audioMCSection.appendChild(div);
+  });
+}
+
+function disableAllAudioExcept(exceptDiv) {
+  const answerBoxes = audioMCSection.querySelectorAll(".answer-box");
+  answerBoxes.forEach(box => { if (box !== exceptDiv) box.classList.add("disabled"); });
+}
+
+revealBtn.addEventListener("click", () => {
+  farsiContextElem.classList.add("context-clear");
+  englishContextElem.textContent = vocabData[currentIndex].englishContext;
+  revealBtn.disabled = true;
+  revealBtn.classList.remove("active");
+  revealIndicator.style.display = "none";
+});
+
+backBtn.addEventListener("click", () => {
+  if (currentIndex > 0) { currentIndex--; loadWord(currentIndex); }
+});
+
+nextBtn.addEventListener("click", () => {
+  if (currentIndex < vocabData.length - 1) { currentIndex++; loadWord(currentIndex); }
+});
+
+loadWord(currentIndex);
+</script>
+</body>
+</html>
